@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Task Analyzer</h1>
+  </header>
+  <main class="container">
+    <section class="panel input">
+      <h2>Input Tasks</h2>
+      <form id="taskForm">
+        <div class="row">
+          <label>Title</label>
+          <input id="title" type="text" placeholder="Fix login bug" />
+        </div>
+        <div class="row">
+          <label>Due Date</label>
+          <input id="due_date" type="date" />
+        </div>
+        <div class="row">
+          <label>Estimated Hours</label>
+          <input id="estimated_hours" type="number" min="0.1" step="0.1" value="1" />
+        </div>
+        <div class="row">
+          <label>Importance (1-10)</label>
+          <input id="importance" type="number" min="1" max="10" value="5" />
+        </div>
+        <div class="row">
+          <label>Dependencies (IDs comma-separated)</label>
+          <input id="dependencies" type="text" placeholder="1,2" />
+        </div>
+        <div class="row actions">
+          <button type="button" id="addTaskBtn">Add Task</button>
+          <button type="button" id="clearTasksBtn" class="secondary">Clear</button>
+        </div>
+      </form>
+
+      <h3>or Paste JSON</h3>
+      <textarea id="taskInput" placeholder='[
+  {"title":"Fix login bug","due_date":"2025-11-30","estimated_hours":3,"importance":8,"dependencies":[]}
+]'></textarea>
+
+      <div class="row">
+        <label>Strategy</label>
+        <select id="strategy">
+          <option value="smart" selected>Smart Balance</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="impact">High Impact</option>
+          <option value="deadline">Deadline Driven</option>
+        </select>
+      </div>
+
+      <div class="row actions">
+        <button id="analyzeBtn">Analyze Tasks</button>
+      </div>
+
+      <div id="message" class="message" hidden></div>
+    </section>
+
+    <section class="panel output">
+      <h2>Results</h2>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
